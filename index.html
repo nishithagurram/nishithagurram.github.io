@@ -87,8 +87,8 @@
 
         .hero {
             background: var(--white);
-            min-height: 580px;
-            padding: 100px 8%;
+            min-height: 460px;
+            padding: 55px 8%;
             display: flex;
             align-items: center;
         }
@@ -155,26 +155,59 @@
         /* Decorative growth chart */
 
         .growth-chart {
-            min-height: 300px;
+            min-height: 270px;
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 18px;
-            padding: 30px 25px;
+            gap: 14px;
+            padding: 25px 20px;
             border-bottom: 2px solid var(--border);
             position: relative;
         }
-        
-.growth-chart::before {
-    content: "↗";
-    position: absolute;
-    top: 5px;
-    right: 15px;
-    color: #2876B9;
-    font-size: 48px;
-    font-weight: 700;
-    line-height: 1;
-}
+
+        .growth-chart::before {
+            content: "↗";
+            position: absolute;
+            top: 5px;
+            right: 25px;
+            color: var(--blue);
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            z-index: 2;
+        }
+
+        .bar {
+            width: 48px;
+            max-width: 18%;
+            border-radius: 5px 5px 0 0;
+            background: var(--peach);
+            flex-shrink: 0;
+        }
+
+        .bar:nth-child(1) {
+            height: 55px;
+        }
+
+        .bar:nth-child(2) {
+            height: 90px;
+        }
+
+        .bar:nth-child(3) {
+            height: 125px;
+        }
+
+        .bar:nth-child(4) {
+            height: 160px;
+        }
+
+        .bar:nth-child(5) {
+            height: 195px;
+        }
+
+        .bar:nth-child(even) {
+            background: #F8D7C6;
+        }
 
         /* General sections */
 
@@ -318,23 +351,37 @@
             }
 
             .hero {
-                padding: 70px 6%;
+                padding: 50px 6%;
             }
 
             .hero-content {
                 grid-template-columns: 1fr;
-                gap: 35px;
+                gap: 30px;
             }
 
             .growth-chart {
                 min-height: 230px;
             }
 
-            .bar:nth-child(5) { height: 180px; }
-            .bar:nth-child(4) { height: 145px; }
-            .bar:nth-child(3) { height: 110px; }
-            .bar:nth-child(2) { height: 80px; }
-            .bar:nth-child(1) { height: 55px; }
+            .bar:nth-child(1) {
+                height: 45px;
+            }
+
+            .bar:nth-child(2) {
+                height: 70px;
+            }
+
+            .bar:nth-child(3) {
+                height: 100px;
+            }
+
+            .bar:nth-child(4) {
+                height: 130px;
+            }
+
+            .bar:nth-child(5) {
+                height: 160px;
+            }
         }
 
         @media (max-width: 600px) {
@@ -353,7 +400,7 @@
             }
 
             .hero {
-                padding: 65px 6%;
+                padding: 45px 6%;
             }
 
             section {
@@ -371,6 +418,11 @@
             .hero-button {
                 padding: 11px 14px;
                 font-size: 12px;
+            }
+
+            .growth-chart::before {
+                font-size: 52px;
+                right: 15px;
             }
         }
     </style>
@@ -437,23 +489,24 @@
 
         <div class="about-text">
             <p>
-    I am an MSc Finance &amp; Investment Banking graduate and
-    also hold a Bachelor of Business Administration (BBA)
-    degree, with a strong foundation in financial markets,
-    financial statement analysis, company analysis and equity
-    research. I enjoy understanding how businesses operate,
-    evaluating their financial performance and studying the
-    factors that influence their long-term growth and
-    profitability.
-</p>
-<br>
-<p>
-    I am particularly interested in analysing listed
-    companies, understanding their industries and assessing
-    their financial position and valuation. I use this
-    portfolio to document my research, practical projects
-    and progress in developing my financial analysis skills.
-</p>
+                I am an MSc Finance &amp; Investment Banking graduate and
+                also hold a Bachelor of Business Administration (BBA)
+                degree, with a strong foundation in financial markets,
+                financial statement analysis, company analysis and equity
+                research. I enjoy understanding how businesses operate,
+                evaluating their financial performance and studying the
+                factors that influence their long-term growth and
+                profitability.
+            </p>
+
+            <br>
+
+            <p>
+                I am particularly interested in analysing listed
+                companies, understanding their industries and assessing
+                their financial position and valuation. I use this
+                portfolio to document my research, practical projects
+                and progress in developing my financial analysis skills.
             </p>
         </div>
     </section>
@@ -467,14 +520,14 @@
 
         <div class="education-grid">
             <div class="card">
-                <h3>MSc Finance & Investment Banking</h3>
+                <h3>MSc Finance &amp; Investment Banking</h3>
                 <p class="meta">University of Hertfordshire | 2023–2025</p>
                 <p>Graduated with Commendation in February 2026.</p>
             </div>
 
             <div class="card">
                 <h3>Bachelor of Business Administration</h3>
-                <p class="meta">Vignan's Foundation for Science, Technology & Research | 2019–2022</p>
+                <p class="meta">Vignan's Foundation for Science, Technology &amp; Research | 2019–2022</p>
                 <p>Undergraduate studies in business administration.</p>
             </div>
         </div>
@@ -517,53 +570,28 @@
         </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Academic Projects -->
     <section id="projects">
         <div class="section-heading">
             <h2>Projects</h2>
             <p>
-                Selected academic and practical projects demonstrating
-                my financial analysis and research skills.
+                Selected academic projects demonstrating my financial
+                analysis and research skills.
             </p>
         </div>
 
         <div class="project-grid">
 
             <div class="card">
-                <h3>ITC – Three-Statement Financial Model</h3>
-                <p class="meta">Financial Modelling Project</p>
+                <h3>Apple – Group Business Project</h3>
+                <p class="meta">Academic Group Project</p>
                 <p>
-                    Developed a five-year financial model for ITC,
-                    including projected income statements, balance
-                    sheets and cash flow statements, along with
-                    scenario and variance analysis.
+                    Participated in a group business project
+                    focused on Apple, taking a leadership role
+                    in coordinating the group's work.
                 </p>
-                <span class="tag">Excel</span>
-                <span class="tag">Financial Modelling</span>
-            </div>
-
-            <div class="card">
-                <h3>ITC & NTPC – Company Analysis</h3>
-                <p class="meta">Company Research Project</p>
-                <p>
-                    Analysed business operations and financial
-                    performance using a structured seven-step
-                    company analysis approach.
-                </p>
-                <span class="tag">Company Analysis</span>
-                <span class="tag">Financial Statements</span>
-            </div>
-
-            <div class="card">
-                <h3>ITC – Peer Comparison</h3>
-                <p class="meta">Comparative Financial Analysis</p>
-                <p>
-                    Compared ITC with Nestlé India and Britannia,
-                    evaluating financial performance and key
-                    financial ratios across companies.
-                </p>
-                <span class="tag">Peer Analysis</span>
-                <span class="tag">Ratio Analysis</span>
+                <span class="tag">Business Analysis</span>
+                <span class="tag">Team Leadership</span>
             </div>
 
             <div class="card">
@@ -579,6 +607,31 @@
             </div>
 
             <div class="card">
+                <h3>ITC – Three-Statement Financial Model</h3>
+                <p class="meta">Financial Modelling Project</p>
+                <p>
+                    Developed a five-year financial model for ITC,
+                    including projected income statements, balance
+                    sheets and cash flow statements, along with
+                    scenario and variance analysis.
+                </p>
+                <span class="tag">Excel</span>
+                <span class="tag">Financial Modelling</span>
+            </div>
+
+            <div class="card">
+                <h3>ITC &amp; NTPC – Company Analysis</h3>
+                <p class="meta">Company Research Project</p>
+                <p>
+                    Analysed business operations and financial
+                    performance using a structured seven-step
+                    company analysis approach.
+                </p>
+                <span class="tag">Company Analysis</span>
+                <span class="tag">Financial Statements</span>
+            </div>
+
+            <div class="card">
                 <h3>Citi – Investment Banking Simulation</h3>
                 <p class="meta">Forage Virtual Experience</p>
                 <p>
@@ -588,18 +641,6 @@
                 </p>
                 <span class="tag">Investment Banking</span>
                 <span class="tag">Forage</span>
-            </div>
-
-            <div class="card">
-                <h3>Apple – Group Business Project</h3>
-                <p class="meta">Academic Group Project</p>
-                <p>
-                    Participated in a group business project
-                    focused on Apple, taking a leadership role
-                    in coordinating the group's work.
-                </p>
-                <span class="tag">Business Analysis</span>
-                <span class="tag">Team Leadership</span>
             </div>
 
         </div>
@@ -675,7 +716,7 @@
                 </li>
                 <li>
                     <strong>Master's Degree:</strong>
-                    MSc Finance & Investment Banking, awarded
+                    MSc Finance &amp; Investment Banking, awarded
                     with Commendation.
                 </li>
                 <li>
@@ -710,7 +751,7 @@
     <!-- Footer -->
     <footer>
         <p>© 2026 Nishitha. All rights reserved.</p>
-        <p>Personal Portfolio | Finance & Investment Research</p>
+        <p>Personal Portfolio | Finance &amp; Investment Research</p>
     </footer>
 
 </body>
