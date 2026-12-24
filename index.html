@@ -2,751 +2,582 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nishitha Gurram's professional portfolio showcasing financial analysis, equity research, financial modelling and academic projects.">
-  <title>Nishitha Gurram | Finance & Investment Research</title>
-
-  <style>
-    :root {
-      --navy: #14283e;
-      --navy-light: #203d59;
-      --blue: #496b8a;
-      --gold: #c6a66b;
-      --background: #f5f7fa;
-      --white: #ffffff;
-      --text: #253447;
-      --muted: #687789;
-      --border: #e1e7ed;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1080px, 90%);
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    nav {
-      min-height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.5px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 23px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    /* Hero */
-
-    .hero {
-      background: var(--navy);
-      color: var(--white);
-      padding: 105px 0 95px;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 62px);
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -1.5px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero-description {
-      color: #d4dfeb;
-      font-size: 17px;
-      max-width: 650px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 23px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: 0.2s;
-      margin: 5px 8px 5px 0;
-    }
-
-    .button-primary {
-      background: var(--gold);
-      color: var(--navy);
-    }
-
-    .button-primary:hover {
-      background: #dfc38e;
-    }
-
-    .button-outline {
-      border: 1px solid #9aabba;
-      color: white;
-    }
-
-    .button-outline:hover {
-      background: var(--navy-light);
-    }
-
-    /* General sections */
-
-    section {
-      padding: 75px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-heading {
-      margin-bottom: 35px;
-    }
-
-    .section-label {
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .section-heading h2 {
-      font-size: 30px;
-      color: var(--navy);
-      letter-spacing: -0.5px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 8px;
-      max-width: 680px;
-      font-size: 14px;
-    }
-
-    /* About */
-
-    .about-box {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 30px;
-      border-radius: 9px;
-    }
-
-    .about-box p {
-      color: var(--muted);
-      margin-bottom: 15px;
-      font-size: 15px;
-    }
-
-    .about-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Education */
-
-    .education-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .education-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 25px;
-    }
-
-    .education-card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin-bottom: 7px;
-    }
-
-    .education-card .institution {
-      color: var(--blue);
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .education-card .period {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 7px;
-    }
-
-    /* Projects */
-
-    #projects {
-      background: #edf1f5;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .project-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 27px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(20, 40, 62, 0.08);
-    }
-
-    .project-number {
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-
-    .project-card h3 {
-      color: var(--navy);
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 17px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      background: #edf2f7;
-      color: var(--blue);
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .skill-card {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 24px;
-      border-radius: 8px;
-    }
-
-    .skill-card h3 {
-      color: var(--navy);
-      margin-bottom: 13px;
-      font-size: 16px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Certifications */
-
-    .certification-box {
-      background: white;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 6px;
-      padding: 24px;
-    }
-
-    .certification-box h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .certification-box p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Contact */
-
-    #contact {
-      background: var(--navy);
-      color: white;
-    }
-
-    #contact .section-heading h2 {
-      color: white;
-    }
-
-    #contact .section-heading p {
-      color: #c8d4e0;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .contact-link {
-      color: var(--gold);
-      border: 1px solid #71869a;
-      padding: 11px 18px;
-      border-radius: 5px;
-      font-size: 14px;
-    }
-
-    .contact-link:hover {
-      background: var(--navy-light);
-    }
-
-    footer {
-      background: #0e1e2e;
-      color: #aebdcb;
-      text-align: center;
-      padding: 22px;
-      font-size: 12px;
-    }
-
-    /* Mobile layout */
-
-    @media (max-width: 700px) {
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 17px 0;
-      }
-
-      .nav-links {
-        gap: 13px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .education-grid,
-      .project-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      .section-heading h2 {
-        font-size: 26px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nishitha Gurram's professional portfolio showcasing equity research, company analysis, financial modelling, projects and skills.">
+    <title>Nishitha Gurram | Finance & Equity Research Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f8fa;
+            color: #263247;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #10233f;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #e5eaf2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #9fc5f5;
+        }
+
+        .hero {
+            background: #10233f;
+            color: white;
+            padding: 105px 8% 110px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero .eyebrow {
+            color: #a9c7ed;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: normal;
+            color: #c5d4e8;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #e0e7f0;
+            font-size: 16px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: white;
+            color: #10233f;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background: #dce8f7;
+        }
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            color: #10233f;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #687589;
+            max-width: 700px;
+        }
+
+        .about-text {
+            max-width: 900px;
+            font-size: 16px;
+        }
+
+        .light-section {
+            background: white;
+        }
+
+        .education-grid,
+        .project-grid,
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e3e8ef;
+            border-radius: 7px;
+            box-shadow: 0 4px 14px rgba(16, 35, 63, 0.04);
+        }
+
+        .light-section .card {
+            background: #f9fafc;
+        }
+
+        .card h3 {
+            color: #17375e;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #596579;
+            font-size: 14px;
+        }
+
+        .card .meta {
+            color: #718198;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .research-intro {
+            background: #edf2f8;
+            border-left: 4px solid #244b78;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8eef6;
+            color: #244b78;
+            padding: 5px 11px;
+            margin: 5px 5px 0 0;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .development-list {
+            max-width: 850px;
+        }
+
+        .development-list li {
+            margin: 12px 0;
+            padding-left: 5px;
+        }
+
+        .contact-section {
+            background: #10233f;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: #d6e0ed;
+            margin-bottom: 10px;
+        }
+
+        .contact-section a {
+            color: #a9c7ed;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #0b192d;
+            color: #b9c5d4;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 6%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 75px 6%;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#home" class="logo">NISHITHA GURRAM</a>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Nishitha Gurram</div>
 
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#research">Equity Research</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#development">Development</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-  <!-- Homepage -->
-  <main>
+    <!-- Home -->
     <section class="hero" id="home">
-      <div class="container">
         <div class="hero-content">
-          <p class="eyebrow">Personal Portfolio</p>
+            <p class="eyebrow">Personal Finance Portfolio</p>
 
-          <h1>
-            Nishitha <span>Gurram</span>
-          </h1>
+            <h1>Hi, I'm Nishitha Gurram.</h1>
 
-          <p class="hero-description">
-            Finance graduate with an interest in equity research,
-            company analysis, financial modelling and investment
-            research. Exploring businesses through financial
-            statements, valuation and fundamental analysis.
-          </p>
+            <h2>Finance Graduate | Equity Research & Company Analysis</h2>
 
-          <a href="#projects" class="button button-primary">
-            Explore My Projects
-          </a>
+            <p>
+                I hold an MSc in Finance and Investment Banking and a
+                Bachelor's degree in Business Administration. I have a
+                strong interest in equity research, company analysis,
+                financial statement analysis and valuation. Through my
+                academic projects and independent research, I have
+                developed an understanding of business models, financial
+                performance, industry dynamics and investment analysis.
+                This portfolio brings together my equity research reports,
+                company analyses, projects, professional achievements,
+                skills and continuous learning as I build my career in
+                finance and investment research.
+            </p>
 
-          <a href="#contact" class="button button-outline">
-            Get In Touch
-          </a>
+            <a href="#research" class="hero-button">Explore My Research</a>
         </div>
-      </div>
     </section>
 
     <!-- About -->
     <section id="about">
-      <div class="container">
         <div class="section-heading">
-          <p class="section-label">Introduction</p>
-          <h2>About Me</h2>
-          <p>A little about my academic background and professional interests.</p>
+            <h2>About Me</h2>
+            <p>My academic background and interest in financial markets.</p>
         </div>
 
-        <div class="about-box">
-          <p>
-            I am a Finance and Investment Banking postgraduate with
-            an academic foundation in finance, financial statement
-            analysis and corporate finance.
-          </p>
-
-          <p>
-            My academic and independent projects have involved
-            analysing company business models, evaluating financial
-            statements, conducting ratio analysis and developing
-            financial models.
-          </p>
-
-          <p>
-            I am particularly interested in equity research and
-            investment analysis, where I can understand businesses,
-            assess financial performance and explore the factors
-            influencing company valuation.
-          </p>
-
-          <p>
-            This portfolio brings together selected academic work,
-            financial projects, company research and professional
-            development.
-          </p>
+        <div class="about-text">
+            <p>
+                My academic background in finance and investment banking
+                has given me a foundation in financial markets, corporate
+                finance, financial statement analysis and investment
+                research. I enjoy understanding how businesses operate,
+                evaluating their financial performance and studying the
+                factors that influence their long-term growth and
+                profitability.
+            </p>
+            <br>
+            <p>
+                I am particularly interested in analysing listed
+                companies, understanding their industries and assessing
+                their financial position and valuation. I use this
+                portfolio to document my research, practical projects
+                and progress in developing my financial analysis skills.
+            </p>
         </div>
-      </div>
     </section>
 
     <!-- Education -->
-    <section id="education">
-      <div class="container">
+    <section class="light-section" id="education">
         <div class="section-heading">
-          <p class="section-label">Academic Background</p>
-          <h2>Education</h2>
+            <h2>Education</h2>
+            <p>My academic qualifications.</p>
         </div>
 
         <div class="education-grid">
+            <div class="card">
+                <h3>MSc Finance & Investment Banking</h3>
+                <p class="meta">University of Hertfordshire | 2023–2025</p>
+                <p>Graduated with Commendation in February 2026.</p>
+            </div>
 
-          <div class="education-card">
-            <h3>MSc Finance & Investment Banking</h3>
-            <p class="institution">University of Hertfordshire</p>
-            <p class="period">2023 – 2025 | Award: Commendation</p>
-          </div>
-
-          <div class="education-card">
-            <h3>Bachelor of Business Administration (BBA)</h3>
-            <p class="institution">
-              Vignan's Foundation for Science, Technology & Research
-            </p>
-            <p class="period">2019 – 2022</p>
-          </div>
-
+            <div class="card">
+                <h3>Bachelor of Business Administration</h3>
+                <p class="meta">Vignan's Foundation for Science, Technology & Research | 2019–2022</p>
+                <p>Undergraduate studies in business administration.</p>
+            </div>
         </div>
-      </div>
+    </section>
+
+    <!-- Equity Research -->
+    <section id="research">
+        <div class="section-heading">
+            <h2>Equity Research & Company Analysis</h2>
+            <p>
+                Independent research and analysis of listed companies
+                and equity securities.
+            </p>
+        </div>
+
+        <div class="research-intro">
+            <p>
+                This section is dedicated to my equity research reports
+                and independent company analysis. I aim to study business
+                models, industry dynamics, financial statements,
+                profitability, growth prospects and valuation to develop
+                a well-rounded understanding of businesses.
+            </p>
+        </div>
+
+        <div class="project-grid">
+            <div class="card">
+                <h3>Company Research Reports</h3>
+                <p>
+                    Detailed research covering business models, industry
+                    positioning, financial performance, key risks and
+                    investment considerations.
+                </p>
+                <span class="tag">Equity Research</span>
+                <span class="tag">Company Analysis</span>
+            </div>
+
+            <div class="card">
+                <h3>Financial Statement Analysis</h3>
+                <p>
+                    Evaluation of revenue, profitability, balance sheet
+                    strength, cash flows and key financial ratios.
+                </p>
+                <span class="tag">Financial Analysis</span>
+                <span class="tag">Ratio Analysis</span>
+            </div>
+
+            <div class="card">
+                <h3>Equity Valuation</h3>
+                <p>
+                    Exploring valuation approaches and the financial
+                    factors that influence a company's intrinsic value.
+                </p>
+                <span class="tag">Valuation</span>
+                <span class="tag">Investment Analysis</span>
+            </div>
+        </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects">
-      <div class="container">
+    <section class="light-section" id="projects">
         <div class="section-heading">
-          <p class="section-label">Selected Work</p>
-          <h2>Projects & Research</h2>
-          <p>
-            A selection of academic and independent projects
-            demonstrating my interest in financial analysis and
-            investment research.
-          </p>
+            <h2>Projects & Academic Work</h2>
+            <p>
+                Selected academic and practical projects demonstrating
+                my financial analysis and research skills.
+            </p>
         </div>
 
         <div class="project-grid">
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 01</p>
-            <h3>ITC – Three-Statement Financial Model</h3>
-            <p>
-              Developed a five-year financial modelling project
-              involving an integrated income statement, balance
-              sheet and cash flow statement, with financial
-              projections, scenarios and variance analysis.
-            </p>
-            <div class="tags">
-              <span class="tag">Financial Modelling</span>
-              <span class="tag">Excel</span>
-              <span class="tag">Forecasting</span>
+            <div class="card">
+                <h3>ITC – Three-Statement Financial Model</h3>
+                <p class="meta">Financial Modelling Project</p>
+                <p>
+                    Developed a five-year financial model for ITC,
+                    including projected income statements, balance
+                    sheets and cash flow statements, along with
+                    scenario and variance analysis.
+                </p>
+                <span class="tag">Excel</span>
+                <span class="tag">Financial Modelling</span>
             </div>
-          </article>
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 02</p>
-            <h3>Company & Industry Analysis</h3>
-            <p>
-              Analysed companies including ITC and NTPC using a
-              structured company analysis approach, examining
-              business operations, financial performance and
-              relevant financial ratios.
-            </p>
-            <div class="tags">
-              <span class="tag">Company Research</span>
-              <span class="tag">Ratio Analysis</span>
-              <span class="tag">Fundamental Analysis</span>
+            <div class="card">
+                <h3>ITC & NTPC – Company Analysis</h3>
+                <p class="meta">Company Research Project</p>
+                <p>
+                    Analysed business operations and financial
+                    performance using a structured seven-step
+                    company analysis approach.
+                </p>
+                <span class="tag">Company Analysis</span>
+                <span class="tag">Financial Statements</span>
             </div>
-          </article>
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 03</p>
-            <h3>Peer Company Analysis – ITC</h3>
-            <p>
-              Conducted comparative analysis of ITC with
-              companies such as Nestlé India and Britannia,
-              examining business and financial performance
-              through relevant financial metrics.
-            </p>
-            <div class="tags">
-              <span class="tag">Peer Analysis</span>
-              <span class="tag">Financial Analysis</span>
-              <span class="tag">Comparative Analysis</span>
+            <div class="card">
+                <h3>ITC – Peer Comparison</h3>
+                <p class="meta">Comparative Financial Analysis</p>
+                <p>
+                    Compared ITC with Nestlé India and Britannia,
+                    evaluating financial performance and key
+                    financial ratios across companies.
+                </p>
+                <span class="tag">Peer Analysis</span>
+                <span class="tag">Ratio Analysis</span>
             </div>
-          </article>
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 04</p>
-            <h3>Dissertation – AI in Banking Risk Management</h3>
-            <p>
-              Explored the role of artificial intelligence in
-              risk management within the UK banking sector,
-              with a focus on HSBC and Barclays.
-            </p>
-            <div class="tags">
-              <span class="tag">Academic Research</span>
-              <span class="tag">Banking</span>
-              <span class="tag">Risk Management</span>
+            <div class="card">
+                <h3>AI in Banking Risk Management</h3>
+                <p class="meta">Master's Dissertation</p>
+                <p>
+                    Researched the application of artificial
+                    intelligence in banking risk management,
+                    with a focus on HSBC and Barclays.
+                </p>
+                <span class="tag">Research</span>
+                <span class="tag">Banking</span>
             </div>
-          </article>
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 05</p>
-            <h3>Citi – Investment Banking Simulation</h3>
-            <p>
-              Completed a virtual experience programme through
-              Forage, gaining exposure to selected investment
-              banking tasks and practical financial concepts.
-            </p>
-            <div class="tags">
-              <span class="tag">Citi</span>
-              <span class="tag">Forage</span>
-              <span class="tag">Investment Banking</span>
+            <div class="card">
+                <h3>Citi – Investment Banking Simulation</h3>
+                <p class="meta">Forage Virtual Experience</p>
+                <p>
+                    Completed a virtual investment banking
+                    experience through Forage, exploring
+                    practical deal-related activities.
+                </p>
+                <span class="tag">Investment Banking</span>
+                <span class="tag">Forage</span>
             </div>
-          </article>
 
-          <article class="project-card">
-            <p class="project-number">PROJECT 06</p>
-            <h3>Apple – Group Business Project</h3>
-            <p>
-              Led a group academic project focused on Apple,
-              contributing to the organisation of work,
-              research and preparation of the group deliverable.
-            </p>
-            <div class="tags">
-              <span class="tag">Team Leadership</span>
-              <span class="tag">Business Analysis</span>
-              <span class="tag">Research</span>
+            <div class="card">
+                <h3>Apple – Group Business Project</h3>
+                <p class="meta">Academic Group Project</p>
+                <p>
+                    Participated in a group business project
+                    focused on Apple, taking a leadership role
+                    in coordinating the group's work.
+                </p>
+                <span class="tag">Business Analysis</span>
+                <span class="tag">Team Leadership</span>
             </div>
-          </article>
 
         </div>
-      </div>
     </section>
 
     <!-- Skills -->
     <section id="skills">
-      <div class="container">
         <div class="section-heading">
-          <p class="section-label">Capabilities</p>
-          <h2>Skills & Areas of Interest</h2>
+            <h2>Skills</h2>
+            <p>Financial and analytical skills developed through my studies and projects.</p>
         </div>
 
         <div class="skills-grid">
+            <div class="card">
+                <h3>Financial Skills</h3>
+                <span class="tag">Financial Statement Analysis</span>
+                <span class="tag">Ratio Analysis</span>
+                <span class="tag">Financial Modelling</span>
+                <span class="tag">Company Analysis</span>
+                <span class="tag">Corporate Finance</span>
+                <span class="tag">Valuation Fundamentals</span>
+            </div>
 
-          <div class="skill-card">
-            <h3>Financial Analysis</h3>
-            <p>
-              Financial Statement Analysis, Ratio Analysis,
-              Company Analysis and Comparative Analysis.
-            </p>
-          </div>
+            <div class="card">
+                <h3>Research Skills</h3>
+                <span class="tag">Equity Research</span>
+                <span class="tag">Business Model Analysis</span>
+                <span class="tag">Industry Analysis</span>
+                <span class="tag">Peer Comparison</span>
+                <span class="tag">Investment Analysis</span>
+            </div>
 
-          <div class="skill-card">
-            <h3>Financial Modelling</h3>
-            <p>
-              Three-Statement Modelling, Financial Projections,
-              Scenario Analysis and Variance Analysis.
-            </p>
-          </div>
-
-          <div class="skill-card">
-            <h3>Investment Research</h3>
-            <p>
-              Equity Securities, Fundamental Analysis,
-              Company Research and Corporate Finance.
-            </p>
-          </div>
-
-          <div class="skill-card">
-            <h3>Technical Skills</h3>
-            <p>
-              Microsoft Excel, Microsoft PowerPoint,
-              Microsoft Word and Power BI (Basic).
-            </p>
-          </div>
-
+            <div class="card">
+                <h3>Technical Skills</h3>
+                <span class="tag">Microsoft Excel</span>
+                <span class="tag">Microsoft PowerPoint</span>
+                <span class="tag">Microsoft Word</span>
+                <span class="tag">Power BI – Basic</span>
+            </div>
         </div>
-      </div>
     </section>
 
     <!-- Professional Development -->
-    <section id="development">
-      <div class="container">
+    <section class="light-section" id="development">
         <div class="section-heading">
-          <p class="section-label">Professional Development</p>
-          <h2>Certifications & Learning</h2>
+            <h2>Professional Development & Achievements</h2>
+            <p>Qualifications and ongoing professional learning.</p>
         </div>
 
-        <div class="certification-box">
-          <h3>CFA Program – Level I</h3>
-          <p>
-            Appeared for the CFA Level I examination in
-            November 2026. Results awaited.
-          </p>
+        <div class="development-list">
+            <ul>
+                <li>
+                    <strong>CFA Program – Level I:</strong>
+                    Appeared for the CFA Level I examination in
+                    November 2026; results awaited.
+                </li>
+                <li>
+                    <strong>Master's Degree:</strong>
+                    MSc Finance & Investment Banking, awarded
+                    with Commendation.
+                </li>
+                <li>
+                    <strong>Continuous Learning:</strong>
+                    Developing knowledge of equity securities,
+                    company valuation, financial markets and
+                    investment research.
+                </li>
+            </ul>
         </div>
-      </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-label">Let's Connect</p>
-          <h2>Contact Me</h2>
-          <p>
-            I welcome professional connections and opportunities
-            to discuss finance, investment research and analysis.
-          </p>
-        </div>
-
-        <div class="contact-links">
-
-          <!-- Replace these placeholder links with your details -->
-          <a class="contact-link"
-             href="mailto:YOUR-EMAIL@example.com">
-            Email Me
-          </a>
-
-          <a class="contact-link"
-             href="YOUR-LINKEDIN-URL"
-             target="_blank"
-             rel="noopener noreferrer">
-            LinkedIn Profile
-          </a>
-
-        </div>
-      </div>
+    <section class="contact-section" id="contact">
+        <h2>Get in Touch</h2>
+        <p>
+            Thank you for visiting my portfolio. I welcome
+            professional connections and discussions related
+            to finance and investment research.
+        </p>
+        <p>
+            Email: <a href="mailto:YOUR_EMAIL_ADDRESS">Add your email address</a>
+        </p>
+        <p>
+            LinkedIn:
+            <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener noreferrer">
+                Visit my LinkedIn profile
+            </a>
+        </p>
     </section>
 
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 Nishitha Gurram. All rights reserved.</p>
-    <p>Personal Portfolio | Finance & Investment Research</p>
-  </footer>
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Nishitha Gurram. All rights reserved.</p>
+        <p>Personal Portfolio | Finance & Investment Research</p>
+    </footer>
 
 </body>
 </html>
