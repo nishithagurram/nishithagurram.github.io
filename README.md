@@ -1,2 +1,2 @@
 # nishithagurram.github.io
-Personal portfolio showcasing my financial analysis, equity research, company valuations, financial modelling projects, academic work, professional achievements and skills in finance and investment banking.
+Personal portfolio showcasing my company analysis, equity research, financial analysis, academic projects, professional achievements, and skills in finance and investments.
