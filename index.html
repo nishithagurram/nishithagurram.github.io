@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nishitha Gurram's professional portfolio showcasing equity research, company analysis, financial modelling, projects and skills.">
-    <title>Nishitha Gurram | Finance & Equity Research Portfolio</title>
+    <meta name="description" content="Nishitha's personal portfolio showcasing equity research, company analysis, academic projects and professional development.">
+    <title>Nishitha | Personal Portfolio</title>
 
     <style>
         * {
@@ -15,100 +15,188 @@
             scroll-behavior: smooth;
         }
 
+        :root {
+            --navy: #172B4D;
+            --blue: #2876B9;
+            --peach: #F4B99D;
+            --white: #FFFFFF;
+            --grey: #687589;
+            --border: #E8EDF3;
+            --soft-peach: #FFF7F2;
+        }
+
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #f7f8fa;
-            color: #263247;
+            background: var(--white);
+            color: var(--navy);
             line-height: 1.7;
         }
 
+        a {
+            color: inherit;
+        }
+
+        /* Navigation */
+
         header {
-            background: #10233f;
-            color: white;
-            padding: 18px 8%;
+            background: var(--white);
+            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            gap: 25px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 21px;
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
             font-weight: bold;
-            letter-spacing: 0.5px;
+            color: var(--navy);
+            flex-shrink: 0;
         }
 
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 22px;
+            gap: 25px;
         }
 
         nav a {
-            color: #e5eaf2;
+            color: var(--navy);
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
         }
 
         nav a:hover {
-            color: #9fc5f5;
+            color: var(--blue);
         }
 
+        /* Homepage */
+
         .hero {
-            background: #10233f;
-            color: white;
-            padding: 105px 8% 110px;
+            background: var(--white);
+            min-height: 580px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
         }
 
         .hero-content {
-            max-width: 900px;
-        }
-
-        .hero .eyebrow {
-            color: #a9c7ed;
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
         }
 
         .hero h1 {
-            font-size: clamp(38px, 6vw, 62px);
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero h2 {
-            font-size: 23px;
-            font-weight: normal;
-            color: #c5d4e8;
+            font-size: clamp(38px, 5.5vw, 64px);
+            line-height: 1.25;
+            color: var(--peach);
+            font-weight: 500;
             margin-bottom: 22px;
         }
 
+        .hero h1 .signature {
+            font-family: "Monotype Corsiva",
+                         "Apple Chancery",
+                         "URW Chancery L",
+                         cursive;
+            font-style: italic;
+            font-size: 1.25em;
+            font-weight: normal;
+        }
+
         .hero p {
-            max-width: 760px;
-            color: #e0e7f0;
-            font-size: 16px;
+            max-width: 600px;
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
         }
 
         .hero-button {
             display: inline-block;
-            margin-top: 30px;
-            padding: 12px 24px;
-            background: white;
-            color: #10233f;
+            padding: 12px 21px;
+            background: var(--navy);
+            color: var(--white);
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: bold;
+            border: 1px solid var(--navy);
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
         .hero-button:hover {
-            background: #dce8f7;
+            background: var(--blue);
+            border-color: var(--blue);
         }
+
+        /* Decorative growth chart */
+
+        .growth-chart {
+            min-height: 300px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 18px;
+            padding: 30px 25px;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+        }
+
+        .growth-chart::before {
+            content: "GROW  •  BUILD  •  LEARN";
+            position: absolute;
+            top: 5px;
+            right: 0;
+            color: var(--navy);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .bar {
+            width: 48px;
+            border-radius: 5px 5px 0 0;
+            background: var(--peach);
+        }
+
+        .bar:nth-child(1) { height: 65px; }
+        .bar:nth-child(2) { height: 105px; }
+        .bar:nth-child(3) { height: 145px; }
+        .bar:nth-child(4) { height: 195px; }
+        .bar:nth-child(5) { height: 245px; }
+
+        .bar:nth-child(even) {
+            background: #F8D7C6;
+        }
+
+        /* General sections */
 
         section {
             padding: 75px 8%;
+            background: var(--white);
         }
 
         .section-heading {
@@ -116,23 +204,20 @@
         }
 
         .section-heading h2 {
-            color: #10233f;
-            font-size: 29px;
+            color: var(--navy);
+            font-size: 30px;
             margin-bottom: 8px;
         }
 
         .section-heading p {
-            color: #687589;
+            color: var(--grey);
             max-width: 700px;
         }
 
         .about-text {
             max-width: 900px;
             font-size: 16px;
-        }
-
-        .light-section {
-            background: white;
+            color: var(--navy);
         }
 
         .education-grid,
@@ -144,54 +229,58 @@
         }
 
         .card {
-            background: white;
+            background: var(--white);
             padding: 25px;
-            border: 1px solid #e3e8ef;
-            border-radius: 7px;
-            box-shadow: 0 4px 14px rgba(16, 35, 63, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(23, 43, 77, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .light-section .card {
-            background: #f9fafc;
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(23, 43, 77, 0.08);
         }
 
         .card h3 {
-            color: #17375e;
+            color: var(--navy);
             font-size: 18px;
             margin-bottom: 10px;
         }
 
         .card p {
-            color: #596579;
+            color: var(--grey);
             font-size: 14px;
         }
 
         .card .meta {
-            color: #718198;
+            color: var(--blue);
             font-size: 13px;
             margin-bottom: 10px;
         }
 
         .research-intro {
-            background: #edf2f8;
-            border-left: 4px solid #244b78;
+            background: var(--soft-peach);
+            border-left: 4px solid var(--peach);
             padding: 22px;
             margin-bottom: 25px;
             border-radius: 4px;
+            color: var(--navy);
         }
 
         .tag {
             display: inline-block;
-            background: #e8eef6;
-            color: #244b78;
+            background: #F0F4F9;
+            color: var(--navy);
             padding: 5px 11px;
-            margin: 5px 5px 0 0;
-            border-radius: 3px;
+            margin: 10px 5px 0 0;
+            border-radius: 4px;
             font-size: 12px;
         }
 
         .development-list {
             max-width: 850px;
+            color: var(--navy);
         }
 
         .development-list li {
@@ -199,54 +288,105 @@
             padding-left: 5px;
         }
 
+        /* Contact */
+
         .contact-section {
-            background: #10233f;
-            color: white;
             text-align: center;
+            background: var(--white);
+            border-top: 1px solid var(--border);
         }
 
         .contact-section h2 {
-            font-size: 29px;
+            color: var(--navy);
+            font-size: 30px;
             margin-bottom: 15px;
         }
 
         .contact-section p {
-            color: #d6e0ed;
+            color: var(--grey);
             margin-bottom: 10px;
         }
 
         .contact-section a {
-            color: #a9c7ed;
+            color: var(--blue);
             text-decoration: none;
         }
 
         footer {
-            background: #0b192d;
-            color: #b9c5d4;
+            background: var(--white);
+            color: var(--grey);
             text-align: center;
-            padding: 20px;
+            padding: 22px;
             font-size: 13px;
+            border-top: 1px solid var(--border);
         }
 
-        @media (max-width: 700px) {
+        /* Mobile layout */
+
+        @media (max-width: 850px) {
             header {
                 padding: 18px 6%;
+                align-items: flex-start;
             }
 
             nav {
-                gap: 12px;
+                gap: 12px 17px;
             }
 
             .hero {
-                padding: 75px 6%;
+                padding: 70px 6%;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .growth-chart {
+                min-height: 230px;
+            }
+
+            .bar:nth-child(5) { height: 180px; }
+            .bar:nth-child(4) { height: 145px; }
+            .bar:nth-child(3) { height: 110px; }
+            .bar:nth-child(2) { height: 80px; }
+            .bar:nth-child(1) { height: 55px; }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 15px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 6%;
             }
 
             section {
                 padding: 55px 6%;
             }
 
-            .hero h2 {
-                font-size: 19px;
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                gap: 10px;
+            }
+
+            .hero-button {
+                padding: 11px 14px;
+                font-size: 12px;
             }
         }
     </style>
@@ -256,50 +396,58 @@
 
     <!-- Navigation -->
     <header>
-        <div class="logo">Nishitha Gurram</div>
+        <a href="#home" class="logo" aria-label="Back to top">N</a>
 
         <nav>
-            <a href="#home">Home</a>
             <a href="#about">About</a>
-            <a href="#research">Equity Research</a>
-            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
             <a href="#skills">Skills</a>
-            <a href="#development">Development</a>
+            <a href="#projects">Projects</a>
+            <a href="#research">Equity Research</a>
+            <a href="#development">Professional Development</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <!-- Home -->
+    <!-- Homepage -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <p class="eyebrow">Personal Finance Portfolio</p>
 
-            <h1>Hi, I'm Nishitha Gurram.</h1>
+            <div>
+                <h1>Hi, I'm <span class="signature">Nishitha.</span></h1>
 
-            <h2>Finance Graduate | Equity Research & Company Analysis</h2>
+                <p>
+                    I'm passionate about understanding businesses,
+                    analyzing financial performance, and exploring
+                    investment opportunities.
+                </p>
 
-            <p>
-                I hold an MSc in Finance and Investment Banking and a
-                Bachelor's degree in Business Administration. I have a
-                strong interest in equity research, company analysis,
-                financial statement analysis and valuation. Through my
-                academic projects and independent research, I have
-                developed an understanding of business models, financial
-                performance, industry dynamics and investment analysis.
-                This portfolio brings together my equity research reports,
-                company analyses, projects, professional achievements,
-                skills and continuous learning as I build my career in
-                finance and investment research.
-            </p>
+                <div class="hero-buttons">
+                    <a href="#research" class="hero-button">View My Work</a>
 
-            <a href="#research" class="hero-button">Explore My Research</a>
+                    <!-- Add your resume file link here when ready -->
+                    <a href="#contact" class="hero-button">Download Résumé</a>
+
+                    <!-- Replace with your LinkedIn profile URL -->
+                    <a href="#contact" class="hero-button">LinkedIn</a>
+                </div>
+            </div>
+
+            <div class="growth-chart" aria-label="Illustration of growth">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
         </div>
     </section>
 
     <!-- About -->
     <section id="about">
         <div class="section-heading">
-            <h2>About Me</h2>
+            <h2>About</h2>
             <p>My academic background and interest in financial markets.</p>
         </div>
 
@@ -325,7 +473,7 @@
     </section>
 
     <!-- Education -->
-    <section class="light-section" id="education">
+    <section id="education">
         <div class="section-heading">
             <h2>Education</h2>
             <p>My academic qualifications.</p>
@@ -346,64 +494,47 @@
         </div>
     </section>
 
-    <!-- Equity Research -->
-    <section id="research">
+    <!-- Skills -->
+    <section id="skills">
         <div class="section-heading">
-            <h2>Equity Research & Company Analysis</h2>
-            <p>
-                Independent research and analysis of listed companies
-                and equity securities.
-            </p>
+            <h2>Skills</h2>
+            <p>Financial and analytical skills developed through my studies and projects.</p>
         </div>
 
-        <div class="research-intro">
-            <p>
-                This section is dedicated to my equity research reports
-                and independent company analysis. I aim to study business
-                models, industry dynamics, financial statements,
-                profitability, growth prospects and valuation to develop
-                a well-rounded understanding of businesses.
-            </p>
-        </div>
-
-        <div class="project-grid">
+        <div class="skills-grid">
             <div class="card">
-                <h3>Company Research Reports</h3>
-                <p>
-                    Detailed research covering business models, industry
-                    positioning, financial performance, key risks and
-                    investment considerations.
-                </p>
-                <span class="tag">Equity Research</span>
-                <span class="tag">Company Analysis</span>
-            </div>
-
-            <div class="card">
-                <h3>Financial Statement Analysis</h3>
-                <p>
-                    Evaluation of revenue, profitability, balance sheet
-                    strength, cash flows and key financial ratios.
-                </p>
-                <span class="tag">Financial Analysis</span>
+                <h3>Financial Skills</h3>
+                <span class="tag">Financial Statement Analysis</span>
                 <span class="tag">Ratio Analysis</span>
+                <span class="tag">Financial Modelling</span>
+                <span class="tag">Company Analysis</span>
+                <span class="tag">Corporate Finance</span>
+                <span class="tag">Valuation Fundamentals</span>
             </div>
 
             <div class="card">
-                <h3>Equity Valuation</h3>
-                <p>
-                    Exploring valuation approaches and the financial
-                    factors that influence a company's intrinsic value.
-                </p>
-                <span class="tag">Valuation</span>
+                <h3>Research Skills</h3>
+                <span class="tag">Equity Research</span>
+                <span class="tag">Business Model Analysis</span>
+                <span class="tag">Industry Analysis</span>
+                <span class="tag">Peer Comparison</span>
                 <span class="tag">Investment Analysis</span>
+            </div>
+
+            <div class="card">
+                <h3>Technical Skills</h3>
+                <span class="tag">Microsoft Excel</span>
+                <span class="tag">Microsoft PowerPoint</span>
+                <span class="tag">Microsoft Word</span>
+                <span class="tag">Power BI – Basic</span>
             </div>
         </div>
     </section>
 
     <!-- Projects -->
-    <section class="light-section" id="projects">
+    <section id="projects">
         <div class="section-heading">
-            <h2>Projects & Academic Work</h2>
+            <h2>Projects</h2>
             <p>
                 Selected academic and practical projects demonstrating
                 my financial analysis and research skills.
@@ -488,47 +619,64 @@
         </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
+    <!-- Equity Research -->
+    <section id="research">
         <div class="section-heading">
-            <h2>Skills</h2>
-            <p>Financial and analytical skills developed through my studies and projects.</p>
+            <h2>Equity Research</h2>
+            <p>
+                Independent research and analysis of listed companies
+                and equity securities.
+            </p>
         </div>
 
-        <div class="skills-grid">
-            <div class="card">
-                <h3>Financial Skills</h3>
-                <span class="tag">Financial Statement Analysis</span>
-                <span class="tag">Ratio Analysis</span>
-                <span class="tag">Financial Modelling</span>
-                <span class="tag">Company Analysis</span>
-                <span class="tag">Corporate Finance</span>
-                <span class="tag">Valuation Fundamentals</span>
-            </div>
+        <div class="research-intro">
+            <p>
+                This section is dedicated to my equity research reports
+                and independent company analysis. I aim to study business
+                models, industry dynamics, financial statements,
+                profitability, growth prospects and valuation to develop
+                a clear understanding of businesses.
+            </p>
+        </div>
 
+        <div class="project-grid">
             <div class="card">
-                <h3>Research Skills</h3>
+                <h3>Company Research Reports</h3>
+                <p>
+                    Detailed research covering business models, industry
+                    positioning, financial performance, key risks and
+                    investment considerations.
+                </p>
                 <span class="tag">Equity Research</span>
-                <span class="tag">Business Model Analysis</span>
-                <span class="tag">Industry Analysis</span>
-                <span class="tag">Peer Comparison</span>
-                <span class="tag">Investment Analysis</span>
+                <span class="tag">Company Analysis</span>
             </div>
 
             <div class="card">
-                <h3>Technical Skills</h3>
-                <span class="tag">Microsoft Excel</span>
-                <span class="tag">Microsoft PowerPoint</span>
-                <span class="tag">Microsoft Word</span>
-                <span class="tag">Power BI – Basic</span>
+                <h3>Financial Statement Analysis</h3>
+                <p>
+                    Evaluation of revenue, profitability, balance sheet
+                    strength, cash flows and key financial ratios.
+                </p>
+                <span class="tag">Financial Analysis</span>
+                <span class="tag">Ratio Analysis</span>
+            </div>
+
+            <div class="card">
+                <h3>Equity Valuation</h3>
+                <p>
+                    Exploring valuation approaches and the financial
+                    factors that influence a company's intrinsic value.
+                </p>
+                <span class="tag">Valuation</span>
+                <span class="tag">Investment Analysis</span>
             </div>
         </div>
     </section>
 
     <!-- Professional Development -->
-    <section class="light-section" id="development">
+    <section id="development">
         <div class="section-heading">
-            <h2>Professional Development & Achievements</h2>
+            <h2>Professional Development</h2>
             <p>Qualifications and ongoing professional learning.</p>
         </div>
 
@@ -556,7 +704,7 @@
 
     <!-- Contact -->
     <section class="contact-section" id="contact">
-        <h2>Get in Touch</h2>
+        <h2>Contact</h2>
         <p>
             Thank you for visiting my portfolio. I welcome
             professional connections and discussions related
@@ -575,7 +723,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Nishitha Gurram. All rights reserved.</p>
+        <p>© 2026 Nishitha. All rights reserved.</p>
         <p>Personal Portfolio | Finance & Investment Research</p>
     </footer>
 
